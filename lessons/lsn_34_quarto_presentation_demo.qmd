@@ -13,7 +13,7 @@ params:
   teamID: "MIL"
   team_name: "Milwaukee Brewers:"
   year_start: 2000
-  year_end: 2025
+  year_end: 2026
 ---
 
 ```{r, include=FALSE}
@@ -67,12 +67,12 @@ league_stats <- Batting %>%
 ## Cool Interactive Features {.smaller}
 
 ::: incremental
--   Incremental bullet builds
--   Fragments that appear on click
--   Code highlighting line-by-line
--   Auto-animate transitions
--   Speaker notes / chalkboard
--   Embedded HTML widgets
+- Incremental bullet builds
+- Fragments that appear on click
+- Code highlighting line-by-line
+- Auto-animate transitions
+- Speaker notes / chalkboard
+- Embedded HTML widgets
 :::
 
 # Batting Leaders
@@ -160,5 +160,6 @@ team_stats |>
   scale_color_manual(values = c("Team" = "black", "League" = "red"))
 
 ```
--   Peak power occurs in `r peakHR$yearID` with `r peakHR$HR` homeruns
--   Shortened 2020 season.
+
+- Peak power occurs in `r peakHR$yearID` with `r peakHR$HR` homeruns
+- Shortened 2020 season.

@@ -74,12 +74,12 @@ website:
             text: "Lesson 32: Linear Weights"
           - href: lessons/lsn_33_runs_created_solution.qmd
             text: "Lesson 33: Runs Created School"
-          # - href: lessons/lsn_34_quarto_presentations.qmd
-          #   text: "Lesson 34: Quarto Presentations"
-          # - href: lessons/lsn_34_quarto_presentation_demo.qmd
-          #   text: "Example Quarto Presentation"
-          # - href: lessons/lsn_35_shiny.qmd
-          #   text: "Lesson 35: Shiny"  
+          - href: lessons/lsn_34_quarto_presentations.qmd
+            text: "Lesson 34: Quarto Presentations"
+          - href: lessons/lsn_34_quarto_presentation_demo.qmd
+            text: "Example Quarto Presentation"
+          - href: lessons/lsn_35_shiny.qmd
+            text: "Lesson 35: Shiny"
       - href: calendar/calendar.qmd
         text: Calendar
       - href: playoffs/predictions.qmd
