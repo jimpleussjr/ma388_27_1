@@ -94,53 +94,53 @@ format:
 const BOARD = [
   {cat:"Runs & Wins", clues:[
     {v:100,q:"In the model Wpct = β<sub>0</sub> + β<sub>1</sub>·RD, what does β<sub>1</sub> represent?",a:"The expected change in a team's win percentage for each additional run of run differential.",src:"Lessons 6–7"},
-    {v:200,q:"In the Pythagorean model Wpct = R<sup>k</sup> / (R<sup>k</sup> + RA<sup>k</sup>), what does the exponent k control?",a:"How strongly the runs scored–to–allowed ratio translates into wins — the shape of the curve (typically k ≈ 1.8–2).",src:"Lesson 7"},
-    {v:300,q:"How do you estimate k in log(W/L) = k·log(R/RA)?",a:"Fit a no-intercept linear regression of log(W/L) on log(R/RA); the slope is the estimate of k.",src:"Lesson 7"},
-    {v:400,q:"A team scores 800 runs and allows 700. With k ≈ 1.83, is its predicted win% above or below .500?",a:"Above .500 — it scores more than it allows, so the Pythagorean prediction is roughly .56.",src:"Lesson 7"},
-    {v:500,q:"Roughly how many runs of run differential equal one win?",a:"About 10 runs ≈ 1 win (so ~100 runs of differential ≈ 10 wins).",src:"Lessons 6–7"}
+    {v:200,q:"Roughly how many runs of run differential equal one win?",a:"About 10 runs ≈ 1 win (so ~100 runs of differential ≈ 10 wins).",src:"Lessons 6–7"},
+    {v:300,q:"How do you estimate k in R<sup>k</sup> / (R<sup>k</sup> + RA<sup>k</sup>)?",a:"Fit a no-intercept linear regression of log(W/L) on log(R/RA); the slope is the estimate of k.",src:"Lesson 7"},
+    {v:400,q:"In the Pythagorean model Wpct = R<sup>k</sup> / (R<sup>k</sup> + RA<sup>k</sup>), what does the exponent k control?",a:"How strongly the runs scored–to–allowed ratio translates into wins — the shape of the curve (typically k ≈ 1.8–2).",src:"Lesson 7"},
+    {v:500,q:"A team scores 100 runs and allows 50. What win % does this model predict: Wpct = R<sup>2</sup> / (R<sup>2</sup> + RA<sup>2</sup>)?",a:"100<sup>2</sup> / (100<sup>2</sup> + 50<sup>2</sup>)=10000/12500=.8",src:"Lesson 7"}
   ]},
   {cat:"Value of Plays", clues:[
     {v:100,q:"The run expectancy matrix entry for state \"000 0\" is about 0.48. What does that mean?",a:"With no runners on and no outs, a team scores an average of about 0.48 runs in the remainder of the inning.",src:"Lesson 9"},
     {v:200,q:"How is the run value of a single play computed from run expectancy?",a:"Run value = RE(end state) − RE(start state) + runs scored on the play.",src:"Lessons 9–10"},
     {v:300,q:"Why is the run value of a 2-run home run less than 2?",a:"The start state already had positive run expectancy, which is given up when the state resets; RV = RE(end) + 2 − RE(start).",src:"Lesson 10"},
-    {v:400,q:"What is the break-even stolen-base rate, and why is it so high?",a:"About 75%. A caught stealing costs an out and removes a runner, while a successful steal gains only a fraction of a run.",src:"Lesson 10"},
-    {v:500,q:"Run expectancy can be greater than 1 even though a run scores in less than half of innings. Why?",a:"RE is a mean of a right-skewed distribution: many innings score 0, but rallies produce several runs at once.",src:"Lesson 9"}
+    {v:400,q:"Run expectancy can be greater than 1 even though a run scores in less than half of innings. Why?",a:"RE is a mean of a right-skewed distribution: many innings score 0, but rallies produce several runs at once.",src:"Lesson 9"},
+    {v:500,q:"The RV for \"100 0\" is .5, the RV for \"010 0\" is .8, and the RV for \"000 1\" is .2. What is the break-even stolen-base rate (ie. the success probability at which stealing or not stealing is equivalent)?",a:"50%. A caught stealing costs .3 runs, while a successful steal gains the same amount.",src:"Lesson 10"}
   ]},
   {cat:"Counts & Framing", clues:[
     {v:100,q:"What is catcher framing?",a:"A catcher's ability to get pitches near or outside the strike zone called strikes through presentation and receiving.",src:"Lesson 13"},
     {v:200,q:"Why is a catcher's raw called-strike rate a biased measure of framing?",a:"It is confounded — especially by pitch location, but also by the pitchers and batters a catcher works with.",src:"Lesson 13"},
     {v:300,q:"What do swinging tendencies by count describe?",a:"How often batters swing (or take) in each count — for example, protecting the plate with two strikes.",src:"Lesson 11"},
     {v:400,q:"Why adjust for pitch location before comparing catchers' framing?",a:"Location overwhelmingly drives called strikes, and different catchers receive different mixes of locations.",src:"Lessons 13–15"},
-    {v:500,q:"What visualization shows a catcher's framing ability across the zone?",a:"A heat map or contour plot of called-strike probability over plate_x and plate_z.",src:"Lesson 13"}
+    {v:500,q:"A catcher receives 400 borderline pitches and gets 220 called strikes. If a league-average catcher would get 50% of those called strikes, how many extra strikes did he get — and at 0.125 runs per extra strike, how many runs is that worth?",a:"220/400 = 55%, versus 200 expected at 50% — so 20 extra strikes. 20 × 0.125 = 2.5 runs.",src:"Lessons 13–15"}
   ]},
   {cat:"Modeling", clues:[
-    {v:100,q:"For a binary outcome, what distribution and link function does logistic regression use?",a:"A Bernoulli outcome with the logit link, log(π / (1 − π)).",src:"Lesson 14"},
-    {v:200,q:"How do you interpret β<sub>1</sub> in a logistic regression?",a:"The change in log-odds per one-unit increase in the predictor; exp(β<sub>1</sub>) is the odds ratio.",src:"Lesson 14"},
-    {v:300,q:"When is a GAM preferable to a model with only linear terms?",a:"When a predictor's effect is nonlinear and smooth (e.g., location, or launch angle × exit velocity).",src:"Lessons 15, 26"},
+    {v:100,q:"How do you interpret β<sub>1</sub> in a logistic regression?",a:"The change in log-odds per one-unit increase in the predictor; exp(β<sub>1</sub>) is the odds ratio.",src:"Lesson 14"},
+    {v:200,q:"When is a GAM preferable to a model with only linear terms?",a:"When a predictor's effect is nonlinear and smooth (e.g., location, or launch angle × exit velocity).",src:"Lessons 15, 26"},
+    {v:300,q:"For a binary outcome, what distribution and link function does logistic regression use?",a:"A Bernoulli outcome with the logit link, log(π / (1 − π)).",src:"Lesson 14"},
     {v:400,q:"When should you use a random effect instead of a fixed effect?",a:"With many levels of a grouping variable, when you want to borrow strength and estimate one variance rather than a parameter per level.",src:"Lessons 16, 19"},
-    {v:500,q:"What does a random intercept for batter capture in a hit-probability model?",a:"Batter-to-batter variation in baseline hit probability, with estimates shrunk toward the overall mean.",src:"Lessons 16, 19"}
+    {v:500,q:"What is the name of the function used for multi-level modeling using Bayesian regression models?",a:"BRMS",src:"Lessons 19"}
   ]},
   {cat:"Simulation & Streaks", clues:[
     {v:100,q:"Why do we set a seed before a simulation?",a:"For reproducibility — the same seed and draw sequence reproduce identical results.",src:"Lesson 20"},
     {v:200,q:"How would you simulate a 162-game season with win probability p?",a:"Draw 162 independent Bernoulli(p) outcomes and count the wins; repeat many times.",src:"Lessons 20–21"},
     {v:300,q:"In streak analysis, what is the null model?",a:"Simulated streaks assuming independent at-bats at the player's observed rate.",src:"Lessons 22–23"},
     {v:400,q:"How do you judge whether a 30-game hit streak is unusual?",a:"Compare the observed streak to the distribution of streak lengths from the simulation (a percentile or p-value).",src:"Lessons 22–23"},
-    {v:500,q:"True or false: after 10 straight losses a team is \"due\" for a win.",a:"False — games are treated as independent (memoryless), so the next-game probability is unchanged.",src:"Lesson 21"}
+    {v:500,q:"A .300 hitter gets 4 at-bats per game. Assuming independent at-bats, what is the probability he gets at least one hit in a game? What, then, is the probability of a 2-game hitting streak?",a:"P(no hit) = 0.7<sup>4</sup> ≈ 0.24, so P(at least one hit) ≈ 0.76 per game. Two straight games: 0.76<sup>2</sup> ≈ 0.58.",src:"Lessons 22–23"}
   ]},
   {cat:"Sabermetrics", clues:[
-    {v:100,q:"Which two batted-ball characteristics best predict hit probability?",a:"Exit velocity (launch speed) and launch angle.",src:"Lesson 26"},
-    {v:200,q:"What is BABIP and what does it measure?",a:"Batting average on balls in play = (H − HR)/(AB − SO − HR + SF); it reflects placement, defense, and luck on balls in play.",src:"Lesson 30"},
-    {v:300,q:"What does OPS+ do that plain OPS does not?",a:"It adjusts for league average (era) and park, and scales to 100 so players from different eras can be compared.",src:"Lesson 30"},
-    {v:400,q:"What is a linear weights model?",a:"BattingRuns = w<sub>1</sub>·1B + w<sub>2</sub>·2B + w<sub>3</sub>·3B + w<sub>4</sub>·HR, where the weights are the run values of each event.",src:"Lesson 32"},
-    {v:500,q:"With Lindsey's weights (0.41, 0.82, 1.06, 1.42), does slugging percentage overvalue triples and home runs?",a:"True — SLG counts 3 and 4 bases, but their run values are only about 1.06 and 1.42.",src:"Lessons 32–33"}
+    {v:100,q:"Exit velicity (launch speed) and what other batted-ball characteristic best predict home run probability?",a:"Launch angle.",src:"Lesson 26"},
+    {v:200,q:"What does OPS+ do that plain OPS does not?",a:"It adjusts for league average (era) and park, and scales to 100 so players from different eras can be compared.",src:"Lesson 30"},
+    {v:300,q:"What is a linear weights model?",a:"BattingRuns = w<sub>1</sub>·1B + w<sub>2</sub>·2B + w<sub>3</sub>·3B + w<sub>4</sub>·HR, where the weights are the run values of each event.",src:"Lesson 32"},
+    {v:400,q:"Compared with Lindsey's weights (0.41, 0.82, 1.06, 1.42), does slugging percentage overvalue triples and home runs? How do you know?",a:"Yes — SLG counts the same increase from 1st to 2nd as 2nd to 3rd, but the Lindsey increase is 50\% less.",src:"Lessons 32–33"},
+    {v:500,q:"What is BABIP and what does it measure?",a:"Batting average on balls in play = (H − HR)/(AB − SO − HR + SF); it reflects placement, defense, and luck on balls in play.",src:"Lesson 30"}
   ]}
 ];
 
 const FINAL = {
   cat:"Final Jeopardy",
-  q:"This quantity — RE(end) − RE(start) + runs scored — values any play and is the foundation of linear weights.",
-  a:"The run value of a play.",
-  src:"Lessons 9–10, 32"
+  q:"What are the three primary baseball data sources we used in this course?",
+  a:"Lahman, Retrosheet, Statcast.",
+  src:"Lessons 1-2"
 };
 
 const KEY = "ma388-jeopardy-v1";
