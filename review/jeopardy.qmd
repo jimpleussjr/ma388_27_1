@@ -147,23 +147,15 @@ const KEY = "ma388-jeopardy-v1";
 let used = new Set();
 let scores = [0, 0, 0];
 let names = ["Team 1", "Team 2", "Team 3"];
-let dds = new Set();
+// Fixed Daily Doubles: one 300-level and one 400-level tile. The badge is never
+// shown on the board, so cadets cannot tell which clues are Daily Doubles until
+// one is opened. Keys are "categoryIndex-rowIndex"; row 2 = 300, row 3 = 400.
+const DAILY_DOUBLES = ["1-2", "3-3"]; // Value of Plays 300; Modeling 400
+let dds = new Set(DAILY_DOUBLES);
 let cur = null;
 
-// Pick 2 hidden Daily Double tiles at random. The badge is never shown on the
-// board, so cadets cannot tell which clues are Daily Doubles until they open one.
-function randomizeDD(){
-  const all = [];
-  BOARD.forEach((c, ci) => c.clues.forEach((_, ri) => all.push(ci + "-" + ri)));
-  for (let i = all.length - 1; i > 0; i--){
-    const j = Math.floor(Math.random() * (i + 1));
-    [all[i], all[j]] = [all[j], all[i]];
-  }
-  dds = new Set(all.slice(0, 2));
-}
-
 function save(){
-  try { localStorage.setItem(KEY, JSON.stringify({used:[...used], scores, names, dds:[...dds]})); } catch(e){}
+  try { localStorage.setItem(KEY, JSON.stringify({used:[...used], scores, names})); } catch(e){}
 }
 function load(){
   try {
@@ -172,10 +164,8 @@ function load(){
       used = new Set(s.used || []);
       if (Array.isArray(s.scores) && s.scores.length === 3) scores = s.scores;
       if (Array.isArray(s.names) && s.names.length === 3) names = s.names;
-      if (Array.isArray(s.dds) && s.dds.length === 2) dds = new Set(s.dds);
     }
   } catch(e){}
-  if (dds.size !== 2) randomizeDD();
 }
 
 function toast(msg){
@@ -331,8 +321,8 @@ document.addEventListener("keydown", e => {
   }
 });
 document.getElementById("btnResetBoard").addEventListener("click", () => {
-  if (confirm("Clear all used tiles? This also re-rolls the Daily Doubles.")){
-    used = new Set(); randomizeDD(); save(); renderBoard();
+  if (confirm("Clear all used tiles?")){
+    used = new Set(); save(); renderBoard();
   }
 });
 document.getElementById("btnResetScores").addEventListener("click", () => {
