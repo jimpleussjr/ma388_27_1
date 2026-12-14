@@ -9,3 +9,7 @@ _site/
 
 **/*.quarto_ipynb
 
+# locally-rendered review game (kept out of the published site)
+/review/jeopardy.html
+/review/jeopardy_files/
+
