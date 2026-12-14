@@ -1,5 +1,9 @@
 project:
   type: website
+  render:
+    - "**/*.qmd"
+    - "**/*.Rmd"
+    - "!review/jeopardy.qmd"
 website:
   title: "MA388 Sabermetrics"
   navbar:
@@ -84,8 +88,8 @@ website:
         text: Calendar
       - href: playoffs/predictions.qmd
         text: Playoff Picks
-      - href: review/jeopardy.qmd
-        text: 'Review Game'
+      # - href: review/jeopardy.qmd
+      #   text: 'Review Game'
       - href: grab_bag/grab_bag.qmd
         text: 'Grab Bag Topics'
       # - href: grab_bag/march_madness.qmd
